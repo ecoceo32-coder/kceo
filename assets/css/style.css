@@ -34,6 +34,8 @@ body{
   line-height:1.75;
   letter-spacing:-.01em;
   -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
   overflow-x:hidden;
 }
 img{max-width:100%;height:auto;display:block}
@@ -540,6 +542,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .brand__kr{font-size:15px;letter-spacing:0}
   .brand__en{display:none}
   .hero h1{font-size:clamp(29px,8.6vw,44px)}
+  .hero h1 .accent{display:block}
   .nav-toggle__bars{position:relative;width:16px;height:10px}
   .nav-toggle__bars::before,.nav-toggle__bars::after{content:"";position:absolute;left:0;width:16px;height:1px;background:currentColor;transition:transform .25s,top .25s}
   .nav-toggle__bars::before{top:0}
