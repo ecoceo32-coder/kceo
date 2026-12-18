@@ -573,11 +573,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .stage__title{grid-column:2;font-size:20px}
   .stage__meta{grid-column:2;grid-row:2;font-size:12.5px}
   .stage__icon{grid-column:3;grid-row:1 / span 2;align-self:center}
-  .session{grid-template-columns:46px minmax(0,1fr);gap:6px 12px;padding:16px 2px}
-  .session__date{grid-column:1;grid-row:1;font-size:12px}
-  .session__no{grid-row:1}
-  .session__title{grid-column:2;grid-row:1;font-size:14.5px}
-  .session__who{grid-column:2;grid-row:2;text-align:left;font-size:12.8px}
+  .session{display:block;padding:16px 2px}
+  .session__no{display:inline;font-size:12.5px;margin-right:7px}
+  .session__date{display:inline;font-size:12px;white-space:nowrap}
+  .session__date::before{content:"· ";color:#4b5b71}
+  .session__title{display:block;margin-top:6px;font-size:14.8px;line-height:1.6}
+  .session__who{display:block;margin-top:5px;text-align:left;font-size:12.8px;line-height:1.6}
   .cert{grid-template-columns:1fr}
   .cert__right{border-left:0;border-top:1px solid var(--gold-line)}
   .steps{grid-template-columns:1fr 1fr}
