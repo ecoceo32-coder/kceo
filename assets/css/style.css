@@ -647,12 +647,13 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero h1{font-size:clamp(29px,8.6vw,44px)}
   .hero h1 .accent{display:block}
   .hero{padding-top:126px}
-  .hero__bg img{object-position:60% 46%;filter:saturate(1.05) contrast(1.03) brightness(.82)}
+  .hero__bg img{object-position:44% 52%;filter:saturate(1.08) contrast(1.02) brightness(.98)}
   .hero__veil{
     background:
-      linear-gradient(180deg,rgba(5,11,20,.92) 0%,rgba(6,12,22,.72) 38%,rgba(6,12,22,.86) 76%,var(--navy-900) 99%),
-      linear-gradient(94deg,rgba(4,9,17,.88) 0%,rgba(6,13,24,.55) 100%);
+      linear-gradient(180deg,rgba(5,11,20,.88) 0%,rgba(6,12,22,.58) 40%,rgba(6,12,22,.82) 74%,var(--navy-900) 99%),
+      linear-gradient(94deg,rgba(4,9,17,.82) 0%,rgba(6,13,24,.42) 100%);
   }
+  .hero__factcard__media{display:none}
   .hero__glow{background:
     radial-gradient(420px 300px at 88% 6%,rgba(200,164,100,.20),transparent 66%),
     radial-gradient(420px 320px at 4% 92%,rgba(88,44,150,.26),transparent 68%)}
