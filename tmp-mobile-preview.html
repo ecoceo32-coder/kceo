@@ -9,3 +9,7 @@
 </style>
 <div class="bar">K-컬처 CEO 과정 — 모바일 미리보기 390 x 844</div>
 <iframe class="phone" id="ph" src="./index.html"></iframe>
+<script>
+  var p = new URLSearchParams(location.search).get('p');
+  if (p) document.getElementById('ph').src = './index.html?p=' + encodeURIComponent(p);
+</script>
