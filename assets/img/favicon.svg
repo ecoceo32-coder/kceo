@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="K-컬처 최고경영자 과정">
+  <rect width="64" height="64" fill="#070E1A"/>
+  <rect x="6.5" y="6.5" width="51" height="51" fill="none" stroke="#8A6F3E" stroke-width="1"/>
+  <path d="M23 17v30M23 32.5L38 17M23 32.5L38 47" fill="none" stroke="#C8A464" stroke-width="3" stroke-linecap="square"/>
+</svg>
