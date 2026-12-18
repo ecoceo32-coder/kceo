@@ -65,6 +65,7 @@
     p1: {
       no: "1회 · 2027. 3. 18(목)",
       name: "개막 특강",
+      mono: "개막",
       title: "문화체육관광부 장관 또는 국회 문화체육관광위원회 위원 (섭외 중)",
       topic: "입학식 및 오리엔테이션 — 개막 특강",
       bio: [
@@ -80,6 +81,7 @@
     f2: {
       no: "2회 · 2027. 3. 25(목)",
       name: "김난도",
+      img: "assets/img/faculty/kim-nando.jpg",
       title: "서울대학교 소비자학과 교수",
       topic: "트렌드 코리아로 읽는 K-컬처의 미래",
       bio: [
@@ -96,6 +98,7 @@
     f3: {
       no: "3회 · 2027. 4. 1(목)",
       name: "박진영",
+      img: "assets/img/faculty/park-jinyoung.jpg",
       title: "JYP엔터테인먼트 창립자·CCO",
       topic: "K-POP 크리에이티브와 아티스트 브랜딩",
       bio: [
@@ -112,6 +115,7 @@
     f4: {
       no: "4회 · 2027. 4. 8(목)",
       name: "장항준",
+      img: "assets/img/faculty/jang-hangjun.jpg",
       title: "영화감독",
       topic: "흥행하는 이야기는 어떻게 만들어지는가",
       bio: [
@@ -128,6 +132,7 @@
     f5: {
       no: "5회 · 2027. 4. 15(목)",
       name: "한재림",
+      img: "assets/img/faculty/han-jaerim.jpg",
       title: "영화 ‘관상’ 감독",
       topic: "‘관상’에서 OTT까지, 한국 영화·시리즈의 힘",
       bio: [
@@ -144,6 +149,7 @@
     f6: {
       no: "6회 · 2027. 4. 22(목)",
       name: "김준구",
+      img: "assets/img/faculty/kim-jungu.jpg",
       title: "웹툰엔터테인먼트 CEO · 네이버웹툰 창업자",
       topic: "K-웹툰과 IP 비즈니스의 확장",
       bio: [
@@ -160,6 +166,7 @@
     f7: {
       no: "7회 · 2027. 4. 29(목)",
       name: "천주혁",
+      img: "assets/img/faculty/chun-juhyuk.jpg",
       title: "구다이글로벌(조선미녀) 대표",
       topic: "조선미녀, 한국 전통으로 세계 뷰티 시장을 열다",
       bio: [
@@ -176,6 +183,7 @@
     f8: {
       no: "8회 · 2027. 5. 6(목)",
       name: "김정수",
+      img: "assets/img/faculty/kim-jungsoo.jpg",
       title: "삼양식품 부회장 · 삼양라운드스퀘어 대표이사",
       topic: "K-푸드 세계화: 불닭은 어떻게 글로벌 브랜드가 되었나",
       bio: [
@@ -192,6 +200,7 @@
     f9: {
       no: "9회 · 2027. 5. 20(목)",
       name: "권오중",
+      img: "assets/img/faculty/kwon-ohjoong.jpg",
       title: "배우",
       topic: "배우의 시선으로 본 K-드라마 현장",
       bio: [
@@ -208,6 +217,7 @@
     f10: {
       no: "10회 · 2027. 5. 27(목)",
       name: "정현경",
+      img: "assets/img/faculty/jung-hyunkyung.jpg",
       title: "뮤직카우 대표",
       topic: "음악 저작권 투자와 K-콘텐츠 IP 금융",
       bio: [
@@ -224,6 +234,7 @@
     f11: {
       no: "11회 · 2027. 6. 3(목)",
       name: "차인표",
+      img: "assets/img/faculty/cha-inpyo.jpg",
       title: "배우·작가",
       topic: "배우에서 작가로, 나눔과 이야기의 힘",
       bio: [
@@ -237,20 +248,23 @@
       ],
       meta: "배우이자 저자로 활동하고 있습니다."
     },
-    p13: {
+    f13: {
       no: "13회 · 2027. 6. 17(목)",
-      name: "IP 전문 변호사",
-      title: "엔터테인먼트·IP 실무 (섭외 중)",
+      name: "이재경",
+      img: "assets/img/faculty/lee-jaekyung.jpg",
+      title: "건국대학교 법학전문대학원·상허교양대학 교수 · 한국엔터테인먼트법학회 제8대 회장",
       topic: "K-콘텐츠 IP·저작권과 엔터테인먼트 법률 실무",
       bio: [
-        "엔터테인먼트와 IP 분야 실무를 맡아 온 변호사를 섭외하고 있습니다. 계약과 권리 처리, 분쟁 사례를 현장의 언어로 정리해 줄 연사로 확정할 예정입니다."
+        "건국대학교 법학전문대학원·상허교양대학 교수이자 변호사(사법연수원 25기)입니다. 서울대학교 법과대학에서 학사·석사·박사 학위를 받고 미국 컬럼비아 로스쿨과 영국 런던 시티대학교에서 수학했습니다. 법무법인 광장·율촌 변호사를 거쳐 지금은 건국대에서 엔터테인먼트법과 문화콘텐츠 법률을 가르치고 연구합니다.",
+        "2024년부터 2026년까지 사단법인 한국엔터테인먼트법학회 제8대 회장을 지냈습니다. 무신사 지식재산권보호위원회 위원, 한국콘텐츠진흥원 콘텐츠분쟁조정위원회 위원, 대한상사중재원 중재인(패션산업분쟁자문위원회 위원장), TBS 시청자위원회 위원장, 국립현대미술관 운영위원, 대한민국엔터테인먼트협회 법률자문위원 등으로 활동하며 K-팝 매니지먼트 계약, 저작권·실연권, 패션·미술 등 문화콘텐츠 전반의 법률 실무와 분쟁 해결을 다뤄 왔습니다.",
+        "강연에서는 K-콘텐츠 계약에서 반드시 확인해야 할 조항과 권리 구조, 음원·안무·AI 활용을 둘러싼 최근 쟁점, 그리고 실제 분쟁 사례에서 읽는 IP 사업의 기회와 위험을 경영자의 언어로 정리합니다."
       ],
       points: [
-        "콘텐츠 계약에서 반드시 확인할 조항",
-        "IP 권리 귀속과 2차 사업",
-        "분쟁 사례로 보는 위험 관리"
+        "K-팝·드라마 계약에서 반드시 확인할 조항 — 전속·매니지먼트, 출연, 저작권 귀속",
+        "음원·안무·AI 활용을 둘러싼 저작권과 실연권의 경계",
+        "분쟁 사례로 보는 IP 2차 사업의 기회와 위험 관리"
       ],
-      meta: "연사와 소속은 섭외가 확정되는 대로 이 페이지에서 공개합니다."
+      meta: "서울대 법학 학사·석사·박사 · 사법연수원 25기 · 한국엔터테인먼트법학회 제8대 회장 · 전) 법무법인 광장·율촌 · 대한민국엔터테인먼트협회 법률자문위원."
     }
   };
 
@@ -262,12 +276,28 @@
   var mTopic = document.getElementById("facModalTopic");
   var mBody = document.getElementById("facModalBody");
   var mMeta = document.getElementById("facModalMeta");
+  var mImg = document.getElementById("facModalImg");
+  var mMono = document.getElementById("facModalMono");
   var lastFocus = null;
 
   function openFac(key) {
     var d = FAC[key];
     if (!d || !modal) return;
     lastFocus = document.activeElement;
+    if (mImg && mMono) {
+      if (d.img) {
+        mImg.src = d.img;
+        mImg.alt = d.name + " 프로필 사진";
+        mImg.hidden = false;
+        mMono.hidden = true;
+      } else {
+        mImg.hidden = true;
+        mImg.removeAttribute("src");
+        mImg.alt = "";
+        mMono.textContent = d.mono || "?";
+        mMono.hidden = false;
+      }
+    }
     mNo.textContent = d.no;
     mName.textContent = d.name;
     mTitle.textContent = d.title;
