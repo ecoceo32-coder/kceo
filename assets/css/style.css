@@ -103,6 +103,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .header-cta:hover{background:var(--gold);color:#0B1424}
 .nav-toggle{display:none}
+.mobile-nav{display:none}
 
 /* ---------- hero ---------- */
 .hero{
