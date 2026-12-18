@@ -646,6 +646,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .brand__en{display:none}
   .hero h1{font-size:clamp(29px,8.6vw,44px)}
   .hero h1 .accent{display:block}
+  .site-header{background:rgba(5,11,20,.52);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
   .hero{padding-top:0;--mhero:clamp(290px,44vh,420px)}
   .hero__bg{inset:0 0 auto 0;height:var(--mhero)}
   .hero__bg img{object-position:50% 56%;filter:saturate(1.08) contrast(1.02) brightness(.98)}
