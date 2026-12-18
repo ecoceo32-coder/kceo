@@ -15,7 +15,7 @@
   var w=parseInt(p.get('w')||'390',10), h=parseInt(p.get('h')||'844',10);
   var f=document.createElement('iframe');
   f.id='pv'; f.width=w; f.height=h; f.title='미리보기';
-  f.src='https://ecoceo32-coder.github.io/kceo/?v=moblogo1'+(p.get('hash')?'#'+p.get('hash'):'');
+  f.src='https://ecoceo32-coder.github.io/kceo/?v='+(p.get('v')||'moblogo1')+(p.get('hash')?'#'+p.get('hash'):'');
   document.body.appendChild(f);
 </script>
 </body>
