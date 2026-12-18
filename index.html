@@ -31,7 +31,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261218i">
+<link rel="stylesheet" href="assets/css/style.css?v=20261218k">
+<link rel="preload" as="image" href="assets/img/venue/hero-hall.jpg" media="(min-width: 861px)">
+<link rel="preload" as="image" href="assets/img/venue/hero-hall-mobile.jpg" media="(max-width: 860px)">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
 {
@@ -150,6 +152,14 @@
 
   <!-- HERO -->
   <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/img/venue/hero-hall-mobile.jpg" width="900" height="507">
+        <img src="assets/img/venue/hero-hall.jpg" alt="" width="1600" height="901" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__body">
         <span class="hero__tag">2027 제1기 · 전자신문 주최</span>
@@ -179,6 +189,11 @@
         </div>
       </div>
       <aside class="hero__factcard" aria-label="과정 개요">
+        <figure class="hero__factcard__media">
+          <img src="assets/img/venue/hall-glasshall.jpg" alt="남산 월드K-POP센터 글래스홀 전경 — 무대와 샹들리에, 라운드 테이블" width="1600" height="739" loading="lazy" decoding="async">
+          <figcaption>남산 월드K-POP센터 글래스홀</figcaption>
+        </figure>
+        <div class="hero__factcard__body">
         <h2>Program Overview</h2>
         <dl class="facts">
           <div><dt>개강</dt><dd><b>2027. 3. 18(목)</b><span>3.18 ~ 6.24 · 매주 목요일</span></dd></div>
@@ -187,6 +202,7 @@
           <div><dt>정원</dt><dd><b>40명 내외</b><span>서류와 면담으로 선발</span></dd></div>
           <div><dt>수강료</dt><dd><b>550만 원</b><span>부가세 포함 · 매 강의 호텔급 식사 포함</span></dd></div>
         </dl>
+        </div>
       </aside>
     </div>
 
@@ -657,6 +673,40 @@
         <h2 id="venueTitle">남산 월드K-POP센터</h2>
         <p class="sec-lead">K-POP 공연과 체험 공간에서 수업과 교류가 함께 열립니다. 매 강의 식사와 12회 체험, 14회 수료 공연도 이곳에서 진행합니다.</p>
       </div>
+
+      <div class="venue-gallery">
+        <figure class="venue-media venue-media--tall">
+          <img src="assets/img/venue/hall-stage.jpg" alt="남산 월드K-POP센터 공연장 무대 — LED 스크린과 조명 아래에서 진행된 K-POP 무대" width="1600" height="747" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="venue-media__k">Performance Hall</span>
+            <strong>공연장 무대</strong>
+            <span class="venue-media__d">LED 스크린과 조명을 갖춘 남산 글래스홀 무대. 12회 K-POP 체험과 14회 수료 공연이 이 무대에서 열립니다.</span>
+          </figcaption>
+        </figure>
+        <figure class="venue-media">
+          <img src="assets/img/venue/studio-mirror.jpg" alt="월드K-POP센터 트레이닝 스튜디오 — 거울 벽과 조명이 설치된 연습실" width="1400" height="788" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="venue-media__k">Training Studio</span>
+            <strong>트레이닝 스튜디오</strong>
+          </figcaption>
+        </figure>
+        <figure class="venue-media">
+          <img src="assets/img/venue/studio-class.jpg" alt="댄스·보컬 연습실에서 진행되는 K-POP 댄스 클래스" width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="venue-media__k">Dance &amp; Vocal</span>
+            <strong>댄스·보컬 연습실</strong>
+          </figcaption>
+        </figure>
+        <figure class="venue-media venue-media--wide">
+          <img src="assets/img/venue/experience-class.jpg" alt="월드K-POP센터에서 진행된 단체 K-POP 댄스 체험 클래스" width="1400" height="788" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="venue-media__k">K-Culture Experience</span>
+            <strong>K-POP 체험 클래스</strong>
+            <span class="venue-media__d">댄스·보컬·K-푸드·K-뷰티까지, 해외 단체가 찾는 체험 프로그램이 같은 건물에서 운영됩니다.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="venue-credit">사진 · 월드케이팝센터 공식 홈페이지(w-kpop.com) 갤러리</p>
 
       <div class="venue">
         <div class="map-frame">
