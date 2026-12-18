@@ -646,17 +646,17 @@ ul,ol{margin:0;padding:0;list-style:none}
   .brand__en{display:none}
   .hero h1{font-size:clamp(29px,8.6vw,44px)}
   .hero h1 .accent{display:block}
-  .hero{padding-top:126px}
-  .hero__bg img{object-position:44% 52%;filter:saturate(1.08) contrast(1.02) brightness(.98)}
+  .hero{padding-top:0;--mhero:clamp(290px,44vh,420px)}
+  .hero__bg{inset:0 0 auto 0;height:var(--mhero)}
+  .hero__bg img{object-position:50% 56%;filter:saturate(1.08) contrast(1.02) brightness(.98)}
   .hero__veil{
-    background:
-      linear-gradient(180deg,rgba(5,11,20,.88) 0%,rgba(6,12,22,.58) 40%,rgba(6,12,22,.82) 74%,var(--navy-900) 99%),
-      linear-gradient(94deg,rgba(4,9,17,.82) 0%,rgba(6,13,24,.42) 100%);
+    inset:0 0 auto 0;height:var(--mhero);
+    background:linear-gradient(180deg,rgba(5,11,20,.76) 0%,rgba(5,11,20,.14) 24%,rgba(6,12,22,.30) 58%,rgba(6,12,22,.90) 90%,var(--navy-900) 100%);
   }
-  .hero__factcard__media{display:none}
-  .hero__glow{background:
-    radial-gradient(420px 300px at 88% 6%,rgba(200,164,100,.20),transparent 66%),
-    radial-gradient(420px 320px at 4% 92%,rgba(88,44,150,.26),transparent 68%)}
+  .hero__glow{inset:0 0 auto 0;height:var(--mhero);background:
+    radial-gradient(360px 260px at 88% 10%,rgba(200,164,100,.22),transparent 66%),
+    radial-gradient(360px 260px at 6% 84%,rgba(120,52,180,.30),transparent 68%)}
+  .hero__grid{padding-top:calc(var(--mhero) + 26px);padding-bottom:58px}
   .hero__lead{font-size:16.5px}
   .hero__factcard__body{padding:14px 22px 22px}
   .hero__factcard__media figcaption{padding:24px 22px 8px}
