@@ -4,10 +4,17 @@
 
   /* ---------- header ---------- */
   var header = document.getElementById("siteHeader");
+  var mobileCta = document.querySelector(".mobile-cta");
   function onScroll() {
-    if (!header) return;
-    if (window.scrollY > 24) header.classList.add("is-stuck");
-    else header.classList.remove("is-stuck");
+    var y = window.scrollY;
+    if (header) {
+      if (y > 24) header.classList.add("is-stuck");
+      else header.classList.remove("is-stuck");
+    }
+    if (mobileCta) {
+      if (y > 680) mobileCta.classList.add("is-on");
+      else mobileCta.classList.remove("is-on");
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
