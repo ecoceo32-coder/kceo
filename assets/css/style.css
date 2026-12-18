@@ -534,9 +534,10 @@ ul,ol{margin:0;padding:0;list-style:none}
   .wrap{width:min(100% - 36px,var(--max))}
   .nav{display:none}
   .nav-toggle{
-    display:inline-flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.06em;white-space:nowrap;
-    color:#D6DEE9;border:1px solid var(--line-strong);height:40px;padding:0 12px;flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.04em;white-space:nowrap;
+    color:#D6DEE9;border:1px solid var(--line-strong);height:40px;padding:0 13px;flex:0 0 auto;
   }
+  .nav-toggle__bars{flex:0 0 16px}
   .brand{gap:10px}
   .brand__mark{width:30px;height:30px;flex:0 0 30px;font-size:13px}
   .brand__kr{font-size:15px;letter-spacing:0}
