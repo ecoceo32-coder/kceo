@@ -361,7 +361,7 @@
       var kind = form.getAttribute("data-kind") || "입학 신청";
       if (!window.Intake) {
         if (status) {
-          status.textContent = "전송 모듈을 불러오지 못했습니다. 잠시 후 다시 시도해 주시거나 ecoceo32@gmail.com으로 보내 주세요.";
+          status.textContent = "전송 모듈을 불러오지 못했습니다. 잠시 후 다시 시도해 주시거나 info@kceoamp.kr로 보내 주세요.";
           status.classList.add("is-error");
         }
         return;
@@ -387,7 +387,7 @@
           }
         } else {
           if (status) {
-            status.textContent = "전송에 실패했습니다. 잠시 후 다시 시도해 주시거나 ecoceo32@gmail.com으로 보내 주세요.";
+            status.textContent = "전송에 실패했습니다. 잠시 후 다시 시도해 주시거나 info@kceoamp.kr로 보내 주세요.";
             status.classList.add("is-error");
           }
         }
