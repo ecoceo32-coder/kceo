@@ -17,8 +17,8 @@
 김난도(서울대 소비자학과 교수), 박진영(JYP엔터테인먼트 창립자·CCO), 장항준(영화감독), 한재림(영화 '관상' 감독), 김준구(웹툰엔터테인먼트 CEO·네이버웹툰 창업자), 천주혁(구다이글로벌·조선미녀 대표), 김정수(삼양식품 부회장), 권오중(배우), 정현경(뮤직카우 대표), 차인표(배우·작가), 이재경(건국대학교 법학전문대학원 교수·한국엔터테인먼트법학회 제8대 회장). 1회 개막 특강(문체부 장관 또는 국회 문체위 위원)은 섭외 중. 강사진 및 커리큘럼은 강사 사정에 의해 일부 변동될 수 있습니다.
 
 ## 안내
-- 커리큘럼: https://ecoceo32-coder.github.io/kceo/#curriculum
-- 강사진: https://ecoceo32-coder.github.io/kceo/#faculty
-- 교육 안내: https://ecoceo32-coder.github.io/kceo/#guide
-- 입학 신청: https://ecoceo32-coder.github.io/kceo/#apply
+- 커리큘럼: https://kceoamp.kr/#curriculum
+- 강사진: https://kceoamp.kr/#faculty
+- 교육 안내: https://kceoamp.kr/#guide
+- 입학 신청: https://kceoamp.kr/#apply
 - 문의: ecoceo32@gmail.com

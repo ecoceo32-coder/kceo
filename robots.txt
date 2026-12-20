@@ -30,4 +30,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://ecoceo32-coder.github.io/kceo/sitemap.xml
+Sitemap: https://kceoamp.kr/sitemap.xml
