@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261221a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261221c">
 <link rel="preload" as="image" href="assets/img/venue/hero-hall.jpg" media="(min-width: 861px)">
 <link rel="preload" as="image" href="assets/img/venue/hero-hall-mobile.jpg" media="(max-width: 860px)">
 <script>document.documentElement.className += " js";</script>
@@ -48,9 +48,9 @@
       "email": "info@kceoamp.kr",
       "description": "K-POP·영화·드라마·웹툰·뷰티·푸드·IP 금융 분야 현장 최고 인사에게 직접 듣는 경영자 대상 14주 과정. 주최 전자신문, 주관 대한민국엔터테인먼트협회·CEO투데이.",
       "parentOrganization": [
-        {"@type": "Organization", "name": "전자신문"},
-        {"@type": "Organization", "name": "대한민국엔터테인먼트협회"},
-        {"@type": "Organization", "name": "CEO투데이"}
+        {"@type": "Organization", "name": "전자신문", "url": "https://www.etnews.com/", "logo": "https://kceoamp.kr/assets/img/logos/etnews.svg"},
+        {"@type": "Organization", "name": "대한민국엔터테인먼트협회", "url": "https://kentertainment.co.kr/", "logo": "https://kceoamp.kr/assets/img/logos/kea-korea-entertainment-association.jpg"},
+        {"@type": "Organization", "name": "CEO투데이", "url": "https://www.ceotoday.kr/", "logo": "https://kceoamp.kr/assets/img/logos/ceotoday.png"}
       ]
     },
     {
@@ -743,26 +743,88 @@
           <p class="desc">남산 자락, 장충동에 자리한 K-POP 전문 공간입니다. 지하철 3호선 동대입구역과 4호선 충무로역에서 가까우며, 강의장과 공연장, 체험 공간을 함께 사용합니다.</p>
           <p class="desc">행사장 주차 공간이 넉넉하지 않으므로 대중교통 이용을 권합니다. 주차가 필요하시면 신청 시 문의 내용에 남겨 주세요.</p>
           <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=37.551543,127.002539" target="_blank" rel="noopener">구글 지도에서 크게 보기 →</a>
+        </div>
+      </div>
 
-          <div class="host-card">
-            <p class="host-card__role">주최 <span>Host</span></p>
-            <a class="host-card__body" href="https://www.etnews.com/" target="_blank" rel="noopener">
-              <span class="etnews-badge">
-                <img src="assets/img/etnews-logo.svg" alt="전자신문 etnews 로고" width="650" height="100" loading="lazy" decoding="async">
+      <div class="org-board" aria-labelledby="orgBoardTitle">
+        <div class="org-board__head">
+          <h3 class="org-board__title" id="orgBoardTitle">주최 · 주관 · 미디어파트너 · 후원 · 협력 기관</h3>
+          <span class="org-board__en">Organizers &amp; Partners</span>
+        </div>
+        <ul class="org-grid">
+          <li>
+            <a class="org-tile" href="https://www.etnews.com/" target="_blank" rel="noopener" aria-label="전자신문 공식 홈페이지 (새 창)">
+              <span class="org-tile__badge">
+                <img class="org-tile__logo" src="assets/img/logos/etnews.svg" alt="전자신문 etnews 로고" width="650" height="100" loading="lazy" decoding="async">
               </span>
-              <span class="host-card__meta">
-                <strong>전자신문</strong>
-                <span>etnews.com · 공식 홈페이지 <i aria-hidden="true">↗</i></span>
+              <span class="org-tile__meta">
+                <span class="org-tile__role">주최 <em>Host</em></span>
+                <strong class="org-tile__name">전자신문 <i aria-hidden="true">↗</i></strong>
+                <span class="org-tile__url">etnews.com</span>
               </span>
             </a>
-          </div>
-          <ul class="orgs">
-            <li><b>주관</b><span>대한민국엔터테인먼트협회 · CEO투데이</span></li>
-            <li><b>미디어파트너</b><span>아시아투데이</span></li>
-            <li><b>후원</b><span>가온더브릿지</span></li>
-            <li><b>장소·운영 협력</b><span>월드K-POP센터</span></li>
-          </ul>
-        </div>
+          </li>
+          <li>
+            <a class="org-tile" href="https://kentertainment.co.kr/" target="_blank" rel="noopener" aria-label="대한민국엔터테인먼트협회 공식 홈페이지 (새 창)">
+              <span class="org-tile__badge">
+                <img class="org-tile__logo org-tile__logo--ket" src="assets/img/logos/kea-korea-entertainment-association.jpg" alt="대한민국엔터테인먼트협회 KEA 로고" width="900" height="395" loading="lazy" decoding="async">
+              </span>
+              <span class="org-tile__meta">
+                <span class="org-tile__role">주관 <em>Organizer</em></span>
+                <strong class="org-tile__name">대한민국<wbr>엔터테인먼트협회 <i aria-hidden="true">↗</i></strong>
+                <span class="org-tile__url">kentertainment.co.kr</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="org-tile" href="https://www.ceotoday.kr/" target="_blank" rel="noopener" aria-label="CEO투데이 공식 홈페이지 (새 창)">
+              <span class="org-tile__badge">
+                <img class="org-tile__logo" src="assets/img/logos/ceotoday.png" alt="CEO투데이 로고" width="464" height="73" loading="lazy" decoding="async">
+              </span>
+              <span class="org-tile__meta">
+                <span class="org-tile__role">주관 <em>Organizer</em></span>
+                <strong class="org-tile__name">CEO투데이 <i aria-hidden="true">↗</i></strong>
+                <span class="org-tile__url">ceotoday.kr</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="org-tile" href="https://www.asiatoday.co.kr/" target="_blank" rel="noopener" aria-label="아시아투데이 공식 홈페이지 (새 창)">
+              <span class="org-tile__badge">
+                <img class="org-tile__logo" src="assets/img/logos/asiatoday.svg" alt="아시아투데이 로고" width="1516" height="243" loading="lazy" decoding="async">
+              </span>
+              <span class="org-tile__meta">
+                <span class="org-tile__role">미디어파트너 <em>Media Partner</em></span>
+                <strong class="org-tile__name">아시아투데이 <i aria-hidden="true">↗</i></strong>
+                <span class="org-tile__url">asiatoday.co.kr</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="org-tile" href="https://lp.gaonthebridge.com/" target="_blank" rel="noopener" aria-label="가온더브릿지 공식 홈페이지 (새 창)">
+              <span class="org-tile__badge org-tile__badge--dark">
+                <img class="org-tile__logo org-tile__logo--gaon" src="assets/img/logos/gaonthebridge-white.png" alt="가온더브릿지 GAON 로고" width="900" height="269" loading="lazy" decoding="async">
+              </span>
+              <span class="org-tile__meta">
+                <span class="org-tile__role">후원 <em>Sponsor</em></span>
+                <strong class="org-tile__name">가온더브릿지 <i aria-hidden="true">↗</i></strong>
+                <span class="org-tile__url">gaonthebridge.com</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="org-tile" href="https://w-kpop.com/" target="_blank" rel="noopener" aria-label="월드K-POP센터 공식 홈페이지 (새 창)">
+              <span class="org-tile__badge">
+                <img class="org-tile__logo" src="assets/img/logos/world-kpop-center.png" alt="월드K-POP센터 World K-POP Center 로고" width="900" height="147" loading="lazy" decoding="async">
+              </span>
+              <span class="org-tile__meta">
+                <span class="org-tile__role">장소·운영 협력 <em>Venue</em></span>
+                <strong class="org-tile__name">월드K-POP센터 <i aria-hidden="true">↗</i></strong>
+                <span class="org-tile__url">w-kpop.com</span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
     </div>
