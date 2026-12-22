@@ -22,3 +22,14 @@
 - 교육 안내: https://kceoamp.kr/#guide
 - 입학 신청: https://kceoamp.kr/#apply
 - 문의: info@kceoamp.kr
+
+## 블로그
+
+- 블로그 홈: https://kceoamp.kr/blog/ — K-컬처 산업을 경영의 언어로 읽는 운영사무국 기록
+- K-컬처 산업, 왜 지금 최고경영자(CEO)에게 IP·글로벌·AI 전략이 필요한가: 1기 과정 핵심 포인트 (2026-12-23)
+  https://kceoamp.kr/blog/k-culture-ceo-ip-global-ai-strategy.html
+  요약: K-컬처는 콘텐츠를 넘어 뷰티·푸드·관광·금융을 끌고 가는 산업이 되었다. 웹툰 IP·음악 저작권·IP 금융,
+  K-뷰티·K-푸드·K-POP의 글로벌 확장, AI가 바꾸는 제작·계약의 지점을 경영자의 질문으로 정리하고,
+  제1기 14주 커리큘럼(4구간·현장 강사 11인), 수료 후 남는 것(공동 명의 수료증·언론 인터뷰·총동문회),
+  지원 자격과 절차를 안내한다.
+- 사이트맵: https://kceoamp.kr/sitemap.xml
