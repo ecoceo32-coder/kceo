@@ -301,7 +301,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stage__body.is-open{grid-template-rows:1fr}
 .stage__inner{min-height:0;padding:0 28px 10px}
 .session{
-  display:grid;grid-template-columns:64px 96px minmax(0,1fr) 300px;gap:16px;align-items:baseline;
+  display:grid;grid-template-columns:64px 96px minmax(0,1fr) 320px;gap:16px;align-items:baseline;
   padding:16px 0;border-top:1px solid var(--line-soft);font-size:15px;
 }
 .session__no{font-size:13px;font-weight:700;color:var(--pink);letter-spacing:.02em}
