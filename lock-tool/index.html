@@ -165,8 +165,8 @@
           });
         });
         tasks.forEach(function (fn) { seq = seq.then(fn); });
-        return seq.then(function (results) {
-          var allOk = results.every(function (x) { return x === true; });
+        return seq.then(function (last) {
+          var allOk = last === true && Object.keys(out.files).length === (manifest.html.length + manifest.js.length);
           window.__out = out;
           dlBtn.disabled = !allOk;
           log(allOk ? ("완료: " + Object.keys(out.files).length + "개 파일, 전체 round-trip 일치·오답 거부 확인, " + ((Date.now() - t0) / 1000).toFixed(1) + "초") : "검증 실패 항목이 있습니다.");
