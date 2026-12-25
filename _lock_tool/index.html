@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>kceoamp 잠금 적용 도구 (임시)</title>
+<style>
+  body { margin: 0; padding: 28px 18px; font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif; background: #f5f6f8; color: #111827; }
+  main { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid #e3e7ee; border-radius: 14px; padding: 26px 24px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { font-size: 14px; color: #4b5563; line-height: 1.6; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 6px; }
+  input[type=password] { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #cfd6e0; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+  .row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  button { height: 44px; padding: 0 18px; border-radius: 8px; border: 0; font-size: 15px; font-weight: 600; cursor: pointer; }
+  #runBtn { background: #16233b; color: #fff; }
+  #dlBtn { background: #e7ecf3; color: #16233b; }
+  #dlBtn:disabled { opacity: 0.45; cursor: default; }
+  pre { margin-top: 18px; padding: 14px; background: #0f172a; color: #e2e8f0; border-radius: 8px; font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; min-height: 60px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>kceoamp.kr 암호화 잠금 적용 도구 (임시)</h1>
+  <p>적용이 끝나면 이 페이지는 저장소에서 삭제됩니다. 비밀번호는 이 페이지 밖으로 나가지 않으며, 암호화된 결과에만 사용됩니다.</p>
+  <label for="encPw">열람 비밀번호</label>
+  <input id="encPw" type="password" autocomplete="off" spellcheck="false">
+  <div class="row">
+    <button id="runBtn" type="button">암호화 및 검증 실행</button>
+    <button id="dlBtn" type="button" disabled>결과 JSON 다운로드</button>
+  </div>
+  <pre id="log">대기 중</pre>
+</main>
+<script>
+(function () {
+  "use strict";
+  var ITER = 150000;
+  var enc = new TextEncoder();
+  var logEl = document.getElementById("log");
+  var pwEl = document.getElementById("encPw");
+  var runBtn = document.getElementById("runBtn");
+  var dlBtn = document.getElementById("dlBtn");
+
+  function log(msg) { logEl.textContent += "\n" + msg; }
+  function b64enc(buf) {
+    var bytes = new Uint8Array(buf), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(s) {
+    var bin = atob(s), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  function sha256hex(text) {
+    return crypto.subtle.digest("SHA-256", enc.encode(text)).then(function (d) {
+      return Array.prototype.map.call(new Uint8Array(d), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    });
+  }
+  function deriveKey(pw, salt, iter, usage) {
+    return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function (km) {
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: salt, iterations: iter, hash: "SHA-256" },
+        km, { name: "AES-GCM", length: 256 }, false, [usage]);
+    });
+  }
+  function encryptText(pw, text) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return deriveKey(pw, salt, ITER, "encrypt").then(function (key) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, key, enc.encode(text));
+    }).then(function (ct) {
+      return { v: 1, kdf: "PBKDF2-SHA256", iter: ITER, salt: b64enc(salt), iv: b64enc(iv), ct: b64enc(ct) };
+    });
+  }
+  function decryptText(pw, p) {
+    return deriveKey(pw, b64dec(p.salt), p.iter, "decrypt").then(function (key) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64dec(p.iv) }, key, b64dec(p.ct));
+    }).then(function (buf) { return new TextDecoder("utf-8").decode(buf); });
+  }
+  function fetchText(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("fetch " + r.status + " " + url);
+      return r.text();
+    });
+  }
+  function buildOne(pw, path, kind, text, tplHtml, tplJs) {
+    return encryptText(pw, text).then(function (payload) {
+      var shell;
+      if (kind === "html") {
+        shell = tplHtml.split("__KCEO_PAYLOAD__").join(JSON.stringify(payload));
+      } else {
+        shell = tplJs.split("__KCEO_PAYLOAD__").join(JSON.stringify(payload));
+      }
+      // verify round-trip using the payload parsed back out of the final artifact
+      var parsed;
+      if (kind === "html") {
+        var m = shell.match(/<script id="kceo-payload" type="application\/json">([\s\S]*?)<\/script>/);
+        if (!m) throw new Error("payload tag missing in shell: " + path);
+        parsed = JSON.parse(m[1]);
+      } else {
+        var m2 = shell.match(/var P = (\{[\s\S]*?\});\n/);
+        if (!m2) throw new Error("payload literal missing in loader: " + path);
+        parsed = JSON.parse(m2[1]);
+      }
+      return decryptText(pw, parsed).then(function (back) {
+        var roundTrip = (back === text);
+        return decryptText(pw + "\u0000wrong", parsed).then(function () {
+          return { roundTrip: roundTrip, wrongRejected: false };
+        }, function () {
+          return { roundTrip: roundTrip, wrongRejected: true };
+        });
+      }).then(function (v) {
+        return sha256hex(text).then(function (sha) {
+          return {
+            path: path, kind: kind, shell: shell, origLen: text.length, origSha256: sha,
+            payloadLen: payload.ct.length, iter: payload.iter,
+            roundTrip: v.roundTrip, wrongRejected: v.wrongRejected
+          };
+        });
+      });
+    });
+  }
+
+  runBtn.addEventListener("click", function () {
+    var pw = pwEl.value;
+    logEl.textContent = "";
+    if (!pw) { log("비밀번호가 비어 있습니다."); return; }
+    runBtn.disabled = true;
+    dlBtn.disabled = true;
+    var t0 = Date.now();
+    fetchText("./manifest.json?t=" + Date.now()).then(function (mtext) {
+      var manifest = JSON.parse(mtext);
+      return Promise.all([
+        fetchText("./lock-template.html?t=" + Date.now()),
+        fetchText("./sitejs-loader-template.js?t=" + Date.now())
+      ]).then(function (tpls) {
+        var tplHtml = tpls[0], tplJs = tpls[1];
+        if (tplHtml.indexOf("__KCEO_PAYLOAD__") < 0) throw new Error("html template token missing");
+        if (tplJs.indexOf("__KCEO_PAYLOAD__") < 0) throw new Error("js template token missing");
+        var out = { version: 1, generatedAt: new Date().toISOString(), iter: ITER, files: {} };
+        var seq = Promise.resolve();
+        var tasks = [];
+        manifest.html.forEach(function (p) {
+          tasks.push(function () {
+            return fetchText("/" + p + "?locktool=" + Date.now()).then(function (text) {
+              return buildOne(pw, p, "html", text, tplHtml, tplJs);
+            }).then(function (r) {
+              out.files[r.path] = r;
+              log("OK " + (r.roundTrip && r.wrongRejected ? "" : "FAIL ") + r.path + " | 원문 " + r.origLen + "자 | 암호문 " + r.payloadLen + "b64 | roundtrip=" + r.roundTrip + " | wrongRejected=" + r.wrongRejected);
+              return r.roundTrip && r.wrongRejected;
+            });
+          });
+        });
+        manifest.js.forEach(function (p) {
+          tasks.push(function () {
+            return fetchText("/" + p + "?locktool=" + Date.now()).then(function (text) {
+              return buildOne(pw, p, "js", text, tplHtml, tplJs);
+            }).then(function (r) {
+              out.files[r.path] = r;
+              log("OK " + (r.roundTrip && r.wrongRejected ? "" : "FAIL ") + r.path + " | 원문 " + r.origLen + "자 | 암호문 " + r.payloadLen + "b64 | roundtrip=" + r.roundTrip + " | wrongRejected=" + r.wrongRejected);
+              return r.roundTrip && r.wrongRejected;
+            });
+          });
+        });
+        tasks.forEach(function (fn) { seq = seq.then(fn); });
+        return seq.then(function (results) {
+          var allOk = results.every(function (x) { return x === true; });
+          window.__out = out;
+          dlBtn.disabled = !allOk;
+          log(allOk ? ("완료: " + Object.keys(out.files).length + "개 파일, 전체 round-trip 일치·오답 거부 확인, " + ((Date.now() - t0) / 1000).toFixed(1) + "초") : "검증 실패 항목이 있습니다.");
+          pwEl.value = "";
+          runBtn.disabled = false;
+          return allOk;
+        });
+      });
+    }).catch(function (e) {
+      log("오류: " + (e && e.message ? e.message : e));
+      pwEl.value = "";
+      runBtn.disabled = false;
+    });
+  });
+
+  dlBtn.addEventListener("click", function () {
+    if (!window.__out) return;
+    var blob = new Blob([JSON.stringify(window.__out)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "kceoamp_locked_bundle_20261226.json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  });
+})();
+</script>
+</body>
+</html>

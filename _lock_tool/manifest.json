@@ -1,0 +1,14 @@
+{
+ "html": [
+  "index.html",
+  "blog/index.html",
+  "blog/k-beauty-entertainment-global-licensing-guide.html",
+  "blog/k-culture-ai-content-ip-copyright-checklist-2027.html",
+  "blog/k-culture-ceo-ip-global-ai-strategy.html",
+  "blog/k-culture-popup-fandom-brand-collaboration-checklist-2027.html",
+  "privacy/index.html"
+ ],
+ "js": [
+  "assets/js/site.js"
+ ]
+}
