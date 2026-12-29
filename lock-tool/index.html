@@ -91,8 +91,16 @@
     if (!h) throw new Error("hash에 편집 명세가 없습니다");
     var std = h.replace(/-/g, "+").replace(/_/g, "/");
     while (std.length % 4) std += "=";
-    var u = b64dec(std);
-    return JSON.parse(new TextDecoder("utf-8").decode(u));
+    return sha256hex(h).then(function (hh) {
+      var want = (location.search.match(/[?&]ck=([0-9a-f]+)/) || [])[1] || "";
+      if (!want || hh.indexOf(want) !== 0) throw new Error("명세 무결성 확인 실패 (ck=" + want + " got=" + hh.slice(0, 12) + ")");
+      var bytes = b64dec(std);
+      var ds = new DecompressionStream("deflate");
+      var stream = new Blob([bytes]).stream().pipeThrough(ds);
+      return new Response(stream).arrayBuffer().then(function (buf) {
+        return JSON.parse(new TextDecoder("utf-8").decode(buf));
+      });
+    });
   }
   function extractPayload(shell, kind) {
     if (kind === "html") {
@@ -166,7 +174,10 @@
     runBtn.disabled = true;
     dlBtn.disabled = true;
     var spec;
-    try { spec = loadSpec(); } catch (e) { log("명세 오류: " + (e && e.message ? e.message : e)); runBtn.disabled = false; return; }
+    return loadSpec().then(function (sp) {
+      spec = sp;
+    }).catch(function (e) { log("명세 오류: " + (e && e.message ? e.message : e)); runBtn.disabled = false; return null; }).then(function () {
+    if (!spec) return;
     var t0 = Date.now();
     var out = { version: 2, generatedAt: new Date().toISOString(), iter: ITER, files: {} };
     var seq = Promise.resolve(), allOk = true;
@@ -175,7 +186,7 @@
         return processFile(pw, f, out).then(function (ok) { if (!ok) allOk = false; });
       });
     });
-    seq.then(function () {
+    return seq.then(function () {
       window.__out = out;
       var n = Object.keys(out.files).length;
       var good = allOk && n === spec.files.length;
@@ -187,6 +198,7 @@
       log("오류: " + (e && e.message ? e.message : e));
       pwEl.value = "";
       runBtn.disabled = false;
+    });
     });
   });
 
