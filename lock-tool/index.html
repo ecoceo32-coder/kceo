@@ -119,10 +119,13 @@
         return sha256hex(text).then(function (h) {
           if (h !== f.origSha256) throw new Error("live plaintext sha mismatch: " + h + " != " + f.origSha256);
           var cur = text, applied = 0;
-          f.edits.forEach(function (pair) {
+          f.edits.forEach(function (pair, ei) {
             var oldS = pair[0], newS = pair[1];
             var n = cur.split(oldS).length - 1;
-            if (n !== 1) throw new Error("edit match count " + n + " for: " + oldS.slice(0, 40));
+            if (n !== 1) {
+              var probe = cur.indexOf(oldS.slice(0, 12));
+              throw new Error("edit match count " + n + " at #" + ei + " len=" + oldS.length + " textLen=" + cur.length + " probe=" + probe + " ctx=" + (probe >= 0 ? JSON.stringify(cur.slice(probe, probe + 140)) : "NA") + " for: " + oldS.slice(0, 40));
+            }
             cur = cur.replace(oldS, function () { return newS; });
             applied++;
           });
